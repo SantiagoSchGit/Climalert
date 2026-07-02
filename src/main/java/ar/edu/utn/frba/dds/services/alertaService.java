@@ -9,8 +9,12 @@ import java.util.List;
 @AllArgsConstructor
 public class alertaService {
   private List<IAlertas> calculadorasDeAlertas;
+  private int idUltimoDato;
 
   public boolean hayAlerta(DatosClimaticos datos){
+    if(datos.getId() == idUltimoDato)
+      return false;
+    idUltimoDato = datos.getId();
     return calculadorasDeAlertas.stream().anyMatch(c -> c.hayAlerta(datos));
   }
 }
